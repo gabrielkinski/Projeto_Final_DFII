@@ -4,6 +4,9 @@ Projeto final desenvolvido para a disciplina de **Desenvolvimento Front-End II**
 
 ---
 
+## Site hospedado na plataforma RENDER em:
+https://projeto-final-dfii.onrender.com/
+
 ## 📌 Sobre o Projeto
 
 Aplicação web desenvolvida com **HTML5**, **Bootstrap 5** e **JavaScript Vanilla**, com persistência de dados em **LocalStorage**. O sistema disponibiliza um painel administrativo completo para a gestão de 3 entidades fundamentais de um e-commerce:
