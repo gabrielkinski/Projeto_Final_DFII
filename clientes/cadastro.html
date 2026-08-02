@@ -1,0 +1,81 @@
+<!--
+Desenvolvedores:
+• Gabriel Rodrigo Marques Duglokinski
+• Mateus Veiga
+• Raíssa Rebés Rossatto
+• Vinícius Ferraz da Silva
+
+POLO: Novo Hamburgo
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salvar Cliente</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5" style="max-width: 600px;">
+        <div class="card p-4 shadow-sm border-0">
+            <h3 id="titulo-form" class="mb-3">Cadastrar Cliente</h3>
+            <form id="form-cliente">
+                <input type="hidden" id="cliente-id">
+                <div class="mb-3">
+                    <label class="form-label">Nome Completo</label>
+                    <input type="text" id="nome" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">E-mail</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Telefone</label>
+                    <input type="text" id="telefone" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Cidade</label>
+                    <input type="text" id="cidade" class="form-control" required>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <a href="index.html" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-success">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/clientes.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            if (id) {
+                document.getElementById('titulo-form').textContent = 'Editar Cliente';
+                const cliente = obterClientePorId(id);
+                if (cliente) {
+                    document.getElementById('cliente-id').value = cliente.id;
+                    document.getElementById('nome').value = cliente.nome;
+                    document.getElementById('email').value = cliente.email;
+                    document.getElementById('telefone').value = cliente.telefone;
+                    document.getElementById('cidade').value = cliente.cidade;
+                }
+            }
+        });
+
+        document.getElementById('form-cliente').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const cliente = {
+                id: document.getElementById('cliente-id').value,
+                nome: document.getElementById('nome').value,
+                email: document.getElementById('email').value,
+                telefone: document.getElementById('telefone').value,
+                cidade: document.getElementById('cidade').value
+            };
+            salvarCliente(cliente);
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

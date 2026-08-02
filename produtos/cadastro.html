@@ -1,0 +1,81 @@
+<!--
+Desenvolvedores:
+• Gabriel Rodrigo Marques Duglokinski
+• Mateus Veiga
+• Raíssa Rebés Rossatto
+• Vinícius Ferraz da Silva
+
+POLO: Novo Hamburgo
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salvar Produto</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5" style="max-width: 600px;">
+        <div class="card p-4 shadow-sm border-0">
+            <h3 id="titulo-form" class="mb-3">Cadastrar Produto</h3>
+            <form id="form-produto">
+                <input type="hidden" id="produto-id">
+                <div class="mb-3">
+                    <label class="form-label">Marca</label>
+                    <input type="text" id="marca" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Modelo</label>
+                    <input type="text" id="modelo" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Preço (R$)</label>
+                    <input type="number" step="0.01" id="preco" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Quantidade em Estoque</label>
+                    <input type="number" id="estoque" class="form-control" required>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <a href="index.html" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-success">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/produtos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            if (id) {
+                document.getElementById('titulo-form').textContent = 'Editar Produto';
+                const produto = obterProdutoPorId(id);
+                if (produto) {
+                    document.getElementById('produto-id').value = produto.id;
+                    document.getElementById('marca').value = produto.marca;
+                    document.getElementById('modelo').value = produto.modelo;
+                    document.getElementById('preco').value = produto.preco;
+                    document.getElementById('estoque').value = produto.estoque;
+                }
+            }
+        });
+
+        document.getElementById('form-produto').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const produto = {
+                id: document.getElementById('produto-id').value,
+                marca: document.getElementById('marca').value,
+                modelo: document.getElementById('modelo').value,
+                preco: document.getElementById('preco').value,
+                estoque: document.getElementById('estoque').value
+            };
+            salvarProduto(produto);
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

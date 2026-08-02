@@ -1,0 +1,116 @@
+<!--
+Desenvolvedores:
+• Gabriel Rodrigo Marques Duglokinski
+• Mateus Veiga
+• Raíssa Rebés Rossatto
+• Vinícius Ferraz da Silva
+
+POLO: Novo Hamburgo
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html"><i class="bi bi-shop me-2 text-warning"></i>📱 E-Commerce Admin</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house-door me-1"></i>Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-people me-1"></i>Clientes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../produtos/index.html"><i class="bi bi-phone me-1"></i>Produtos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../pedidos/index.html"><i class="bi bi-cart-check me-1"></i>Pedidos</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 flex-grow-1">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2><i class="bi bi-people text-primary me-2"></i>Cadastro de Clientes</h2>
+            <a href="cadastro.html" class="btn btn-primary">+ Novo Cliente</a>
+        </div>
+
+        <input type="text" id="filtro" class="form-control mb-3" placeholder="Filtrar clientes por nome..." onkeyup="filtrarTabela()">
+
+        <div class="card border-0 shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Telefone</th>
+                            <th>Cidade</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-corpo"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER INSTITUCIONAL -->
+    <footer class="bg-dark text-white text-center py-3 mt-4 border-top">
+        <div class="container">
+            <small class="text-white-50">© 2026 - Sistema Administrativo | Desafio Final - Desenvolvimento Front-End II (IFSUL)</small>
+        </div>
+    </footer>
+
+    <script src="../js/clientes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function carregarTabela() {
+            const clientes = obterClientes();
+            const tbody = document.getElementById('tabela-corpo');
+            tbody.innerHTML = '';
+            clientes.forEach(c => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${c.id}</td>
+                        <td class="fw-bold">${c.nome}</td>
+                        <td>${c.email}</td>
+                        <td>${c.telefone}</td>
+                        <td>${c.cidade}</td>
+                        <td class="text-center">
+                            <a href="detalhe.html?id=${c.id}" class="btn btn-sm btn-info text-white me-1">Detalhes</a>
+                            <a href="cadastro.html?id=${c.id}" class="btn btn-sm btn-warning me-1">Editar</a>
+                            <button onclick="remover(${c.id})" class="btn btn-sm btn-danger">Excluir</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function remover(id) {
+            if (confirm("Deseja realmente excluir este cliente?")) {
+                excluirCliente(id);
+                carregarTabela();
+            }
+        }
+
+        function filtrarTabela() {
+            const termo = document.getElementById('filtro').value.toLowerCase();
+            const linhas = document.querySelectorAll('#tabela-corpo tr');
+            linhas.forEach(l => {
+                const nome = l.children[1].textContent.toLowerCase();
+                l.style.display = nome.includes(termo) ? '' : 'none';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', carregarTabela);
+    </script>
+</body>
+</html>
